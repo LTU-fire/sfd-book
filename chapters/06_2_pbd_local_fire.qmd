@@ -1,0 +1,33 @@
+### Design fire 
+
+#### Flash-over check
+
+Structural elements where collapse, or structural failure might be acceptable, it is important to determine if design is in the area, or time domain. The easiest way of doing this is to allow for a localized fire to grow inside the compartment and evaluate whether failure stems from the local fire temperature or from the gas layer temperature.
+
+In this step, it is important to ignore any reflex to limit the fire size, as the check is performed to evaluate the the sequence of events. By allowing the fire indefinetely, the step will simultaneously be a sensitivity analysis.
+
+For compartments with large ceiling-heights, it is common to perform this type of analysis for incombustable roof structures as they are far from any fuel basethere is a need for large fires (high HRR). This should not be combined with high intensity fires (high RHR) as fires in pre-flashover compartments usually are either intense or big. A big fire in this situation is somewhere in the size of >20 MW which indicates the inclusion of multiple localized fires with spacing rather the one large fire. However, this have to be evaluated individually for each project.
+
+For large ceiling-heights, it is common that the normal intensity localized fire is not the driver for collapse. In these situations, it is rather flash-over that drives collapse which indicates two things:
+
+1. No one can be alive in the compartment at the time of structural failure, and
+2. The structural failure will include the entire compartement.
+
+If this occurs, the design problem is simplified down to design in the time domain as described in previous chapters. By ensuring that the sequence of (first) flash-over to (then) structural failure, it is possible to state that there is no increased risk for injury or death to humans due to structural failure.
+
+For design situations where the localized fire is the driver of structural failure, design should be performed in the area domain. This increases the complexity and sensitivity of the analysis by several factors as fire induced progressive collapse is extremely difficult to evaluate. This concept will therefore not be elaborated on further here.
+
+#### Sensitivity check
+
+As a complement to checking if flash-over or the localized fire induces structural failure, it is reasonable to make an additional check. This check is performed with localized fires of higher intensity (RHR) but with limitations in size (HRR). 
+
+#### Summary
+
+The primary design check is performed using reasonable RHR but with large HRR. The secondary design check is performed using large RHR but with reasonable HRR.
+
+| Check | RHR | HRR |
+|-----------|----------------|----------------|
+| Flash-over check | Reasonable, recommended values can be found in EN 1991-1-2 Annex E | High, ensure possibility of flash-over |
+| Sensitivity analysis | High, depending on occupancy | Reasonable, depending on occupancy |
+
+Design should be performed to ensure that flash-over is the driver of collapse and that structural failure is avoided in the sensitivity analysis.

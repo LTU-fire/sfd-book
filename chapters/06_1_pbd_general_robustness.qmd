@@ -1,0 +1,21 @@
+### General robustness
+
+Risk-based design compares the situation in the affected area due to fire in relation to the size of failure. This is made in several steps starting with understanding which parts of a building that require protection during the full duration of a fire and which do not. This step is referred to as assessing the general robustness.
+
+Assessing the general robustness is a rough sorting of structural elements that require protection during the entire duration of a fire. This design phase is primarily for to evaluate the risk of lives outside the compartment where the structural element is located and, in that way find where the fire damage area can be considered big (or small).
+
+As many structural elements does not lose their structural capacity until after flashover, it will be impossible to reside in the vicinity of the structural element at the time of structural failure. However, it is impossible to reside outside the compartment without beeing aware of the fire or without the possiblity to evacuate. The basic principle is to check for failure that stretches outside the area directly affected by the fire itself.
+
+This principle can be examplified by looking at a high rise building. For a fire on the first floor, occupants on all superseding floors can be affected by structural failure in the fire compartment. For a fire on the top floor, occupants are not prevented from exiting the building by the fire and as long as the stability of the building is unaffected by structural failure on the top floor, life safety is not a problem from a structural perspective.
+
+::: {#fig-structural-failure layout-ncol=2}
+
+![Structural failure on the first floor can lead to a progressive collapse affecting occupants on all superseding floors.](../figures/fireFirstFloor.png){#fig-fireFirstFloor}
+
+![As long as the total stability of the building is independent of structural failure on the top floor, occupant safety is ensured in relation to structural failure.](../figures/fireTopFloor.png){#fig-fireTopFloor}
+
+Comparison of the consequiences of structural failure on the first and top floors.
+
+:::
+
+This concept can be adapted to horizontal progression of the damage where structural failure in one compartment should not progress to other compartments. By adopting the principle of finding structural elements where unaware occupants can be affected, it is simultaneously possible to identify elements where structural failure is acceptable.

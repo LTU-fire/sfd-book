@@ -1,0 +1,158 @@
+### Design in the time and area domain
+
+Section is compiled by AI from the PhD thesis of Sandström 2019. Needs further proof check.
+
+#### Introduction
+
+Structural fire safety design commonly aims to maintain structural stability for a specified period or throughout the entire fire. Such requirements are necessary when structural damage can threaten people who remain outside the area directly affected by the fire. However, they may be unnecessarily restrictive when structural damage occurs only within an area where survival has already been precluded by the fire conditions.
+
+A life-safety-oriented design must therefore consider not only whether structural damage occurs, but also:
+
+- when the damage occurs;
+- which area is affected by the damage; and
+- whether survival is still possible within that area.
+
+This leads to two related methods: design in the **time domain** and design in the **area domain**. The time-domain method is a simplified case of the more general area-domain method.
+
+#### Fundamental design quantities
+
+The framework is based on four quantities.
+
+#### Structural fire damage area, $A_{\mathrm{str}}$
+
+The structural fire damage area is the area in which occupants or firefighters may be harmed because of fire-induced loss of structural integrity. It must include the consequences of the damage, not merely the footprint of the failed structural member. Falling components, outward collapse, and progressive collapse may therefore enlarge $A_{\mathrm{str}}$.
+
+#### Lethal fire conditions area, $A_{\mathrm{crit}}$
+
+The lethal fire conditions area is the area in which survival is precluded because of thermal or other harmful fire exposure. Its definition requires an explicit tenability or lethality criterion.
+
+#### Time to structural fire damage, $t_{\mathrm{str}}$
+
+This is the time at which fire-induced structural damage first occurs in the relevant load-bearing structure.
+
+#### Time to lethal fire conditions
+
+The time at which survival becomes precluded is divided into two parts:
+
+$$
+t_{\mathrm{lethal}}=t_{\mathrm{crit}}+t_{\mathrm{margin}}
+$$
+
+Here, $t_{\mathrm{crit}}$ is the time at which the selected harmful exposure threshold is reached. The additional duration $t_{\mathrm{margin}}$ represents the exposure time required for that condition to preclude survival.
+
+This distinction is important. Reaching a critical heat-flux threshold does not necessarily imply instantaneous lethality.
+
+#### The governing life-safety principle
+
+The central principle is:
+
+> If survival has been precluded within an area, structural damage confined to that area does not introduce an additional life-safety consequence.
+
+This principle does not make structural damage harmless in a general sense. It applies only when:
+
+1. the life-safety objective is considered separately from property, environmental, and societal objectives;
+2. the structural damage remains within the area where survival has already been precluded;
+3. occupants and firefighters outside that area are not endangered; and
+4. evacuation and other fundamental fire-safety provisions have already been addressed.
+
+The method is therefore a means of evaluating the structural contribution to life safety, not a substitute for evacuation design.
+
+#### Design in the time domain
+
+Time-domain design is appropriate when the structural fire damage area is no larger than the lethal fire conditions area and the two areas can reasonably be treated as coincident. This may occur in a single-story, single-compartment building with approximately homogeneous fire conditions.
+
+The design criterion is
+
+$$
+t_{\mathrm{str}}\geq t_{\mathrm{crit}}+t_{\mathrm{margin}}
+$$
+
+Structural damage must therefore be delayed until survival has been precluded throughout the area that may be affected by the damage.
+
+The procedure can be summarized as follows:
+
+1. Calculate the development of the fire conditions.
+2. Determine when the selected critical exposure is reached.
+3. Add the required exposure duration $t_{\mathrm{margin}}$.
+4. Calculate the thermal response of the structure.
+5. Calculate the resulting mechanical response and $t_{\mathrm{str}}$.
+6. Compare the two times.
+
+The criterion is not a general permission for collapse at any later time. If the fire conditions subsequently cease to be harmful, structural damage may again create a risk, for example to firefighters re-entering during the cooling phase. The acceptable interval must therefore be evaluated over the complete fire history.
+
+### Design in the area domain
+
+The area-domain method is required when the fire conditions are spatially non-homogeneous or when structural damage may extend beyond the fire-affected region.
+
+At the time of structural damage, $A_{\mathrm{str}}$ must be contained within $A_{\mathrm{crit}}$. The thesis expresses the area criterion as
+
+$$
+A_{\mathrm{crit}}\left(t_{\mathrm{str}}-t_{\mathrm{margin}}\right)
+\geq
+A_{\mathrm{str}}\left(t_{\mathrm{str}}\right)
+$$
+
+The use of $t_{\mathrm{str}}-t_{\mathrm{margin}}$ ensures that the harmful exposure has persisted for the required margin time before structural damage occurs. In addition to satisfying the numerical area inequality, the structural damage area must lie spatially within the lethal conditions area.
+
+Area-domain design is particularly relevant to:
+
+- large compartments with localized fires;
+- non-homogeneous smoke-layer temperatures;
+- structures susceptible to localized failure;
+- multi-compartment buildings; and
+- buildings in which progressive collapse is possible.
+
+A design may satisfy the criterion by reducing $A_{\mathrm{str}}$, increasing the rate at which $A_{\mathrm{crit}}$ develops, or delaying $t_{\mathrm{str}}$. In practice, the most defensible strategy is usually to control the structural damage through compartment configuration, structural continuity, member arrangement, or selective fire protection.
+
+#### Selecting the appropriate domain
+
+The choice between the two methods depends mainly on the spatial relationship between the fire and the structural consequences.
+
+| Building or fire condition | Preferred method |
+|---|---|
+| Single compartment with approximately homogeneous conditions | Time domain |
+| Single compartment with localized or non-homogeneous conditions | Area domain |
+| Multiple compartments with damage confined to the fire compartment | Area domain |
+| Damage may propagate into unaffected compartments | Prevent propagation or design for the full fire |
+| Multi-story building with possible downward or upward progressive collapse | Normally design for the full fire |
+
+For a homogeneous single-compartment case, it may be reasonable to assume
+
+$$
+A_{\mathrm{str}}=A_{\mathrm{crit}}=A_{\mathrm{building}}
+$$
+
+The spatial problem then reduces to a comparison of times. Where this equality cannot be justified, the area-domain method must be used.
+
+#### Scope and limitations
+
+Application of the method requires transparent and conservative modelling of fire development, thermal action, structural response, collapse extent, and human exposure. No part of the analysis should be treated in isolation: the reliability of the result is limited by the crudest component of the combined model.
+
+The framework is deliberately restricted to life safety. Structural stability throughout the fire may still be required because of:
+
+- property protection;
+- societal or environmental consequences;
+- firefighting strategy;
+- occupants or firefighters on roofs;
+- uncertainty in the mode or extent of collapse; or
+- the possibility of damage outside the lethal fire conditions area.
+
+Active systems such as sprinklers and alarms can contribute substantially to actual safety. Nevertheless, when assessing whether structural damage can threaten unaffected compartments, structural fire protection should be treated as the final safety barrier and should not rely uncritically on the success of active systems.
+
+#### Concluding perspective
+
+Time- and area-domain design shifts the question from:
+
+> How long must the structure remain stable?
+
+to:
+
+> Can structural damage cause an additional threat to life at the time and place where it occurs?
+
+The time-domain method answers this question through a comparison of $t_{\mathrm{str}}$ and $t_{\mathrm{crit}}+t_{\mathrm{margin}}$. The area-domain method adds the necessary spatial dimension by comparing $A_{\mathrm{str}}$ with $A_{\mathrm{crit}}$.
+
+Together, the two methods provide a transparent way to connect structural fire resistance to the actual life-safety objective. They also clarify when full-duration structural resistance remains necessary and when a less restrictive design may achieve the same life-safety performance.
+
+#### Reference
+
+Sandström, J. (2019). *The Life Safety Objective in Structural Fire Safety Design*. Doctoral thesis, Luleå University of Technology.

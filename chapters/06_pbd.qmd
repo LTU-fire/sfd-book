@@ -1,6 +1,41 @@
-# Analytisk dimensionering
+# Performance based design
 
-I det här avsnittet kommer vi att gå igenom strategier för att bestämma krav på bärande konstruktioner.
+Structural fire safety design can be performed on different levels from simplified to full performance based. In general, this can be divided in three different levels:
+
+1. Generic, or simplified design,
+2. Performance-based design, or 
+3. Risk-based design
+
+Each of these strategies will be explained in this chapter. However, most focus will be on the third level as there are several other sources covering the first two levels.
+
+## Simplified design
+
+Simplified design is usually performed by finding a requriement in the codes, e.g. R 60/90 or something similar. This is translated to a practically useable fire protection measure using tables or handbooks of some sort.
+
+Nuances to this strategy can be made by assessing critical temperatures and similar. This strategy is based on simplified methods and relies heavily on standard fire exposure.
+
+## Performance-based design
+
+When the standard fire, or classification is deemed to 
+
+For designers in the Eurocode eco-system, there exists methods for most design tools necessary for evaluating structures exposed to more realistic design fires. 
+
+## Risk-based design
+
+To understand the Risk-based design concept, it is necessary to revisit the thesis of Sandström (2019). From this, a step-wise design approach can be adopted as illustrated in @sec-xx.
+
+{{< include 06_3_pbd_areaTime.qmd >}}
+
+### Design approach
+
+Risk-based design compares the situation in the affected area due to fire in relation to the size of failure. This is made in several steps starting with understanding which parts of a building that require protection during the full duration of a fire and which do not. This step is referred to as assessing the general robustness.
+
+After identifying which parts of a buildings can be designed without the need for protection during the full duration of a fire, it is necessary to  The basic structure of the analysis is made in the following steps
+
+1. Assess general robustness to find which parts of the structure where collapse is tolerable,
+2. Check is design should be made in the area, or time domain by checking whether localized fire or flashover is the driver of collapse, and
+3. Define under which circumstances the design is acceptable is tolerable.
 
 
-{{< include 01_1_loads.qmd >}}
+{{< include 06_1_pbd_general_robustness.qmd >}}
+{{< include 06_2_pbd_local_fire.qmd >}}
