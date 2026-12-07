@@ -2,20 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.35">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>7&nbsp; Analytisk dimensionering – Brandutsatta konstruktioner</title>
+<title>7&nbsp; Performance based design – Brandutsatta konstruktioner</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -33,17 +36,18 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/05_design.html" rel="prev">
+<link href="../chapters/04_concrete.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9e3e5b9121e68b3f077afb32f2c64d95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -73,7 +77,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -104,17 +108,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating slimcontent quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/06_pbd.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Analytisk dimensionering</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/06_pbd.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Performance based design</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -125,7 +129,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../figures/dragonLogo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -188,32 +192,32 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/05_design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Designstrategier</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/02_steel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Stål</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Stål</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/03_timber.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Trä</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Trä</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/04_concrete.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Betong</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/05_design.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Designstrategier</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Betong</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/06_pbd.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Analytisk dimensionering</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Performance based design</span></span></a>
   </div>
 </li>
     </ul>
@@ -222,24 +226,29 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#lastberäkning" id="toc-lastberäkning" class="nav-link active" data-scroll-target="#lastberäkning"><span class="header-section-number">7.1</span> Lastberäkning</a>
+  <li><a href="#simplified-design" id="toc-simplified-design" class="nav-link active" data-scroll-target="#simplified-design"><span class="header-section-number">7.1</span> Simplified design</a></li>
+  <li><a href="#performance-based-design" id="toc-performance-based-design" class="nav-link" data-scroll-target="#performance-based-design"><span class="header-section-number">7.2</span> Performance-based design</a></li>
+  <li><a href="#risk-based-design" id="toc-risk-based-design" class="nav-link" data-scroll-target="#risk-based-design"><span class="header-section-number">7.3</span> Risk-based design</a>
   <ul class="collapse">
-  <li><a href="#utnyttjandegrad" id="toc-utnyttjandegrad" class="nav-link" data-scroll-target="#utnyttjandegrad"><span class="header-section-number">7.1.1</span> Utnyttjandegrad</a></li>
-  <li><a href="#jämförelse" id="toc-jämförelse" class="nav-link" data-scroll-target="#jämförelse"><span class="header-section-number">7.1.2</span> Jämförelse</a></li>
+  <li><a href="#design-in-the-time-and-area-domain" id="toc-design-in-the-time-and-area-domain" class="nav-link" data-scroll-target="#design-in-the-time-and-area-domain"><span class="header-section-number">7.3.1</span> Design in the time and area domain</a></li>
+  <li><a href="#design-in-the-area-domain" id="toc-design-in-the-area-domain" class="nav-link" data-scroll-target="#design-in-the-area-domain"><span class="header-section-number">7.3.2</span> Design in the area domain</a></li>
+  <li><a href="#design-approach" id="toc-design-approach" class="nav-link" data-scroll-target="#design-approach"><span class="header-section-number">7.3.3</span> Design approach</a></li>
+  <li><a href="#general-robustness" id="toc-general-robustness" class="nav-link" data-scroll-target="#general-robustness"><span class="header-section-number">7.3.4</span> General robustness</a></li>
+  <li><a href="#design-fire" id="toc-design-fire" class="nav-link" data-scroll-target="#design-fire"><span class="header-section-number">7.3.5</span> Design fire</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/LTU-fire/sfd-book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Analytisk dimensionering</span></h1>
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Performance based design</span></h1>
 </div>
 
 
@@ -256,123 +265,299 @@ window.Quarto = {
 </header>
 
 
-<p>I det här avsnittet kommer vi att gå igenom strategier för att bestämma krav på bärande konstruktioner.</p>
-<section id="lastberäkning" class="level2 page-columns page-full" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="lastberäkning"><span class="header-section-number">7.1</span> Lastberäkning</h2>
-<p>Samma konstruktion antar olika lastfall för samma konstruktion för att fånga upp olikheten i sannolikhet för att just den lasten uppstår i kombination med andra händelser. Anledningen till det är som ofta annars, kostnade som skulle bli för stor om vi alltid räknade med samma last oavsett.</p>
-<p>För en konstruktör är de två vanligaste lastfallen:</p>
+<p>Structural fire safety design can be performed on different levels from simplified to full performance based. In general, this can be divided in three different levels:</p>
+<ol type="1">
+<li>Generic, or simplified design,</li>
+<li>Performance-based design, or</li>
+<li>Risk-based design</li>
+</ol>
+<p>Each of these strategies will be explained in this chapter. However, most focus will be on the third level as there are several other sources covering the first two levels.</p>
+<section id="simplified-design" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="simplified-design"><span class="header-section-number">7.1</span> Simplified design</h2>
+<p>Simplified design is usually performed by finding a requriement in the codes, e.g.&nbsp;R 60/90 or something similar. This is translated to a practically useable fire protection measure using tables or handbooks of some sort.</p>
+<p>Nuances to this strategy can be made by assessing critical temperatures and similar. This strategy is based on simplified methods and relies heavily on standard fire exposure.</p>
+</section>
+<section id="performance-based-design" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="performance-based-design"><span class="header-section-number">7.2</span> Performance-based design</h2>
+<p>When the standard fire, or classification is deemed to</p>
+<p>For designers in the Eurocode eco-system, there exists methods for most design tools necessary for evaluating structures exposed to more realistic design fires.</p>
+</section>
+<section id="risk-based-design" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="risk-based-design"><span class="header-section-number">7.3</span> Risk-based design</h2>
+<p>To understand the Risk-based design concept, it is necessary to revisit the thesis of Sandström (2019). From this, a step-wise design approach can be adopted as illustrated in <span class="quarto-unresolved-ref">?sec-xx</span>.</p>
+<section id="design-in-the-time-and-area-domain" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="design-in-the-time-and-area-domain"><span class="header-section-number">7.3.1</span> Design in the time and area domain</h3>
+<p>Section is compiled by AI from the PhD thesis of Sandström 2019. Needs further proof check.</p>
+<section id="introduction" class="level4" data-number="7.3.1.1">
+<h4 data-number="7.3.1.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">7.3.1.1</span> Introduction</h4>
+<p>Structural fire safety design commonly aims to maintain structural stability for a specified period or throughout the entire fire. Such requirements are necessary when structural damage can threaten people who remain outside the area directly affected by the fire. However, they may be unnecessarily restrictive when structural damage occurs only within an area where survival has already been precluded by the fire conditions.</p>
+<p>A life-safety-oriented design must therefore consider not only whether structural damage occurs, but also:</p>
 <ul>
-<li>Brukslastfallet, SLS, och</li>
-<li>Brottlastfallet, ULS.</li>
+<li>when the damage occurs;</li>
+<li>which area is affected by the damage; and</li>
+<li>whether survival is still possible within that area.</li>
 </ul>
-<p>Det första fallet redovisar lite lägre last då det används i första hand för att kontrollera nedböjningar och deformationer som kan ge obehag för användare av byggnadsverket. Den typen av situationer är inte farliga per se men i och med att de ofta kan uppstå används ett lastfall som antas kunna uppstå ofta. Den dimensionierande lasten, <span class="math inline">\(E_{Rd}\)</span> beräknas som det största av STR-A och STR-B:</p>
+<p>This leads to two related methods: design in the <strong>time domain</strong> and design in the <strong>area domain</strong>. The time-domain method is a simplified case of the more general area-domain method.</p>
+</section>
+<section id="fundamental-design-quantities" class="level4" data-number="7.3.1.2">
+<h4 data-number="7.3.1.2" class="anchored" data-anchor-id="fundamental-design-quantities"><span class="header-section-number">7.3.1.2</span> Fundamental design quantities</h4>
+<p>The framework is based on four quantities.</p>
+</section>
+<section id="structural-fire-damage-area-a_mathrmstr" class="level4" data-number="7.3.1.3">
+<h4 data-number="7.3.1.3" class="anchored" data-anchor-id="structural-fire-damage-area-a_mathrmstr"><span class="header-section-number">7.3.1.3</span> Structural fire damage area, <span class="math inline">\(A_{\mathrm{str}}\)</span></h4>
+<p>The structural fire damage area is the area in which occupants or firefighters may be harmed because of fire-induced loss of structural integrity. It must include the consequences of the damage, not merely the footprint of the failed structural member. Falling components, outward collapse, and progressive collapse may therefore enlarge <span class="math inline">\(A_{\mathrm{str}}\)</span>.</p>
+</section>
+<section id="lethal-fire-conditions-area-a_mathrmcrit" class="level4" data-number="7.3.1.4">
+<h4 data-number="7.3.1.4" class="anchored" data-anchor-id="lethal-fire-conditions-area-a_mathrmcrit"><span class="header-section-number">7.3.1.4</span> Lethal fire conditions area, <span class="math inline">\(A_{\mathrm{crit}}\)</span></h4>
+<p>The lethal fire conditions area is the area in which survival is precluded because of thermal or other harmful fire exposure. Its definition requires an explicit tenability or lethality criterion.</p>
+</section>
+<section id="time-to-structural-fire-damage-t_mathrmstr" class="level4" data-number="7.3.1.5">
+<h4 data-number="7.3.1.5" class="anchored" data-anchor-id="time-to-structural-fire-damage-t_mathrmstr"><span class="header-section-number">7.3.1.5</span> Time to structural fire damage, <span class="math inline">\(t_{\mathrm{str}}\)</span></h4>
+<p>This is the time at which fire-induced structural damage first occurs in the relevant load-bearing structure.</p>
+</section>
+<section id="time-to-lethal-fire-conditions" class="level4" data-number="7.3.1.6">
+<h4 data-number="7.3.1.6" class="anchored" data-anchor-id="time-to-lethal-fire-conditions"><span class="header-section-number">7.3.1.6</span> Time to lethal fire conditions</h4>
+<p>The time at which survival becomes precluded is divided into two parts:</p>
 <p><span class="math display">\[
-E_{Rd}=max\begin{cases}
-&nbsp; \gamma_d\gamma_{\text{G,j,sup}}G_{\text{k,j,sup}} &amp; STR-A &nbsp; \\
-  \gamma_d \left( \xi \gamma_{\text{G,j,sup}}G_{\text{k,j,sup}}+\gamma_{\text{Q,1}}Q_{\text{k,1}}\right) &amp; STR-B \\
-  \end{cases}
+t_{\mathrm{lethal}}=t_{\mathrm{crit}}+t_{\mathrm{margin}}
 \]</span></p>
-<p>Det andra fallet är den högsta lasten och används för att kontrollera om konstruktionen håller eller inte. Klarar vi inte den här lasten finns risk för fysisk skada på både byggnaden och personerna i den. Den här lastsituationen antas inte inträffa så ofta och har därför normalt ett högre dimensionerande värde. Olika situationer kräver olika lastfall och då brand sällan tittar på det här lastfallet kommer det inte hanteras ytterligare. Det kan dock vara värt att känna till att lastfallet ofta blir dimensionerande för träkonstruktioner vilket gör att dessa konstruktioner sällan når maximalt utnyttjande vid brottlastdimensionering.</p>
-<p>Då brand i sig är en händelse med låg sannolikhet kan det antas en låg sannolikhet för att själva branden inträffar samtidigt som lasten är hög. Det normala är därför att anta en lägre last i brandfallet än vid beräkning mot traditionellt brott i kallt tillstånd. Som dimensionerande last vid brandtekniska beräkningar, <span class="math inline">\(E_{d,fi}\)</span>, antas därför det frekventa lastfallet vilket normalt beräknas som</p>
+<p>Here, <span class="math inline">\(t_{\mathrm{crit}}\)</span> is the time at which the selected harmful exposure threshold is reached. The additional duration <span class="math inline">\(t_{\mathrm{margin}}\)</span> represents the exposure time required for that condition to preclude survival.</p>
+<p>This distinction is important. Reaching a critical heat-flux threshold does not necessarily imply instantaneous lethality.</p>
+</section>
+<section id="the-governing-life-safety-principle" class="level4" data-number="7.3.1.7">
+<h4 data-number="7.3.1.7" class="anchored" data-anchor-id="the-governing-life-safety-principle"><span class="header-section-number">7.3.1.7</span> The governing life-safety principle</h4>
+<p>The central principle is:</p>
+<blockquote class="blockquote">
+<p>If survival has been precluded within an area, structural damage confined to that area does not introduce an additional life-safety consequence.</p>
+</blockquote>
+<p>This principle does not make structural damage harmless in a general sense. It applies only when:</p>
+<ol type="1">
+<li>the life-safety objective is considered separately from property, environmental, and societal objectives;</li>
+<li>the structural damage remains within the area where survival has already been precluded;</li>
+<li>occupants and firefighters outside that area are not endangered; and</li>
+<li>evacuation and other fundamental fire-safety provisions have already been addressed.</li>
+</ol>
+<p>The method is therefore a means of evaluating the structural contribution to life safety, not a substitute for evacuation design.</p>
+</section>
+<section id="design-in-the-time-domain" class="level4" data-number="7.3.1.8">
+<h4 data-number="7.3.1.8" class="anchored" data-anchor-id="design-in-the-time-domain"><span class="header-section-number">7.3.1.8</span> Design in the time domain</h4>
+<p>Time-domain design is appropriate when the structural fire damage area is no larger than the lethal fire conditions area and the two areas can reasonably be treated as coincident. This may occur in a single-story, single-compartment building with approximately homogeneous fire conditions.</p>
+<p>The design criterion is</p>
 <p><span class="math display">\[
-E_{d,fi} = G_k + \psi_{1,2} Q_k
+t_{\mathrm{str}}\geq t_{\mathrm{crit}}+t_{\mathrm{margin}}
 \]</span></p>
-<p>där:</p>
+<p>Structural damage must therefore be delayed until survival has been precluded throughout the area that may be affected by the damage.</p>
+<p>The procedure can be summarized as follows:</p>
+<ol type="1">
+<li>Calculate the development of the fire conditions.</li>
+<li>Determine when the selected critical exposure is reached.</li>
+<li>Add the required exposure duration <span class="math inline">\(t_{\mathrm{margin}}\)</span>.</li>
+<li>Calculate the thermal response of the structure.</li>
+<li>Calculate the resulting mechanical response and <span class="math inline">\(t_{\mathrm{str}}\)</span>.</li>
+<li>Compare the two times.</li>
+</ol>
+<p>The criterion is not a general permission for collapse at any later time. If the fire conditions subsequently cease to be harmful, structural damage may again create a risk, for example to firefighters re-entering during the cooling phase. The acceptable interval must therefore be evaluated over the complete fire history.</p>
+</section>
+</section>
+<section id="design-in-the-area-domain" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="design-in-the-area-domain"><span class="header-section-number">7.3.2</span> Design in the area domain</h3>
+<p>The area-domain method is required when the fire conditions are spatially non-homogeneous or when structural damage may extend beyond the fire-affected region.</p>
+<p>At the time of structural damage, <span class="math inline">\(A_{\mathrm{str}}\)</span> must be contained within <span class="math inline">\(A_{\mathrm{crit}}\)</span>. The thesis expresses the area criterion as</p>
+<p><span class="math display">\[
+A_{\mathrm{crit}}\left(t_{\mathrm{str}}-t_{\mathrm{margin}}\right)
+\geq
+A_{\mathrm{str}}\left(t_{\mathrm{str}}\right)
+\]</span></p>
+<p>The use of <span class="math inline">\(t_{\mathrm{str}}-t_{\mathrm{margin}}\)</span> ensures that the harmful exposure has persisted for the required margin time before structural damage occurs. In addition to satisfying the numerical area inequality, the structural damage area must lie spatially within the lethal conditions area.</p>
+<p>Area-domain design is particularly relevant to:</p>
 <ul>
-<li><span class="math inline">\(G_k\)</span> = det karakteristiska lastvärdet för egentyngden<br>
-</li>
-<li><span class="math inline">\(Q_k\)</span> = det karakteristiska lastvärdet för den variabla lasten beroende på verksamheten<br>
-</li>
-<li><span class="math inline">\(\psi_{1,2}\)</span> = partialkoefficient för det frekventa eller kvasipermanenta lastfallet (i Sverige gäller <span class="math inline">\(psi_1\)</span>)</li>
+<li>large compartments with localized fires;</li>
+<li>non-homogeneous smoke-layer temperatures;</li>
+<li>structures susceptible to localized failure;</li>
+<li>multi-compartment buildings; and</li>
+<li>buildings in which progressive collapse is possible.</li>
 </ul>
-<section id="utnyttjandegrad" class="level3 page-columns page-full" data-number="7.1.1">
-<h3 data-number="7.1.1" class="anchored" data-anchor-id="utnyttjandegrad"><span class="header-section-number">7.1.1</span> Utnyttjandegrad</h3>
-<p>Vid brandteknisk dimensionering är det ofta relevant att arbeta med utnyttjandegrader istället för faktisk last. Anledningen är att konstruktionen redan dimensionerats för ULS och SLS innan det kommer till brand. För brand handlar det då mer om att dimensionera konstruktionens skydd och till det räcker ofta utnyttjandegraden bra.</p>
-<p>Utnyttjandegraden vid brand kan noteras som <span class="math inline">\(\mu_{fi}\)</span> och kan ha olika betydelse i olika dimensioneringssituationer och för olika material. Enkelt kan det beskrivas som:</p>
-<div id="tbl-utilization" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-utilization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7.1: Översiktlig representation av hur utnyttjandegraden och hållfastheten vid brand hänger samman.
-</figcaption>
-<div aria-describedby="tbl-utilization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>A design may satisfy the criterion by reducing <span class="math inline">\(A_{\mathrm{str}}\)</span>, increasing the rate at which <span class="math inline">\(A_{\mathrm{crit}}\)</span> develops, or delaying <span class="math inline">\(t_{\mathrm{str}}\)</span>. In practice, the most defensible strategy is usually to control the structural damage through compartment configuration, structural continuity, member arrangement, or selective fire protection.</p>
+<section id="selecting-the-appropriate-domain" class="level4" data-number="7.3.2.1">
+<h4 data-number="7.3.2.1" class="anchored" data-anchor-id="selecting-the-appropriate-domain"><span class="header-section-number">7.3.2.1</span> Selecting the appropriate domain</h4>
+<p>The choice between the two methods depends mainly on the spatial relationship between the fire and the structural consequences.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 14%">
-<col style="width: 40%">
-<col style="width: 45%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: center;">Drag/moment</th>
-<th style="text-align: center;">Tryck</th>
+<th>Building or fire condition</th>
+<th>Preferred method</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Betong</td>
-<td style="text-align: center;"><span class="math inline">\(\text{f}(k_{y,T})\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\text{f}(\chi_{fi}k_{y,T})\)</span></td>
+<td>Single compartment with approximately homogeneous conditions</td>
+<td>Time domain</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Stål</td>
-<td style="text-align: center;"><span class="math inline">\(\text{f}(A_{eff},W_{eff})\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\text{f}(A_{eff},\chi_{eff})\)</span></td>
+<td>Single compartment with localized or non-homogeneous conditions</td>
+<td>Area domain</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Trä</td>
-<td style="text-align: center;"><span class="math inline">\(\text{f}(k_{y,T},A_{eff})\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\text{f}(k_{y,T},A_{eff})\)</span></td>
+<td>Multiple compartments with damage confined to the fire compartment</td>
+<td>Area domain</td>
+</tr>
+<tr class="even">
+<td>Damage may propagate into unaffected compartments</td>
+<td>Prevent propagation or design for the full fire</td>
+</tr>
+<tr class="odd">
+<td>Multi-story building with possible downward or upward progressive collapse</td>
+<td>Normally design for the full fire</td>
 </tr>
 </tbody>
 </table>
+<p>For a homogeneous single-compartment case, it may be reasonable to assume</p>
+<p><span class="math display">\[
+A_{\mathrm{str}}=A_{\mathrm{crit}}=A_{\mathrm{building}}
+\]</span></p>
+<p>The spatial problem then reduces to a comparison of times. Where this equality cannot be justified, the area-domain method must be used.</p>
+</section>
+<section id="scope-and-limitations" class="level4" data-number="7.3.2.2">
+<h4 data-number="7.3.2.2" class="anchored" data-anchor-id="scope-and-limitations"><span class="header-section-number">7.3.2.2</span> Scope and limitations</h4>
+<p>Application of the method requires transparent and conservative modelling of fire development, thermal action, structural response, collapse extent, and human exposure. No part of the analysis should be treated in isolation: the reliability of the result is limited by the crudest component of the combined model.</p>
+<p>The framework is deliberately restricted to life safety. Structural stability throughout the fire may still be required because of:</p>
+<ul>
+<li>property protection;</li>
+<li>societal or environmental consequences;</li>
+<li>firefighting strategy;</li>
+<li>occupants or firefighters on roofs;</li>
+<li>uncertainty in the mode or extent of collapse; or</li>
+<li>the possibility of damage outside the lethal fire conditions area.</li>
+</ul>
+<p>Active systems such as sprinklers and alarms can contribute substantially to actual safety. Nevertheless, when assessing whether structural damage can threaten unaffected compartments, structural fire protection should be treated as the final safety barrier and should not rely uncritically on the success of active systems.</p>
+</section>
+<section id="concluding-perspective" class="level4" data-number="7.3.2.3">
+<h4 data-number="7.3.2.3" class="anchored" data-anchor-id="concluding-perspective"><span class="header-section-number">7.3.2.3</span> Concluding perspective</h4>
+<p>Time- and area-domain design shifts the question from:</p>
+<blockquote class="blockquote">
+<p>How long must the structure remain stable?</p>
+</blockquote>
+<p>to:</p>
+<blockquote class="blockquote">
+<p>Can structural damage cause an additional threat to life at the time and place where it occurs?</p>
+</blockquote>
+<p>The time-domain method answers this question through a comparison of <span class="math inline">\(t_{\mathrm{str}}\)</span> and <span class="math inline">\(t_{\mathrm{crit}}+t_{\mathrm{margin}}\)</span>. The area-domain method adds the necessary spatial dimension by comparing <span class="math inline">\(A_{\mathrm{str}}\)</span> with <span class="math inline">\(A_{\mathrm{crit}}\)</span>.</p>
+<p>Together, the two methods provide a transparent way to connect structural fire resistance to the actual life-safety objective. They also clarify when full-duration structural resistance remains necessary and when a less restrictive design may achieve the same life-safety performance.</p>
+</section>
+<section id="reference" class="level4" data-number="7.3.2.4">
+<h4 data-number="7.3.2.4" class="anchored" data-anchor-id="reference"><span class="header-section-number">7.3.2.4</span> Reference</h4>
+<p>Sandström, J. (2019). <em>The Life Safety Objective in Structural Fire Safety Design</em>. Doctoral thesis, Luleå University of Technology.</p>
+</section>
+</section>
+<section id="design-approach" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="design-approach"><span class="header-section-number">7.3.3</span> Design approach</h3>
+<p>Risk-based design compares the situation in the affected area due to fire in relation to the size of failure. This is made in several steps starting with understanding which parts of a building that require protection during the full duration of a fire and which do not. This step is referred to as assessing the general robustness.</p>
+<p>After identifying which parts of a buildings can be designed without the need for protection during the full duration of a fire, it is necessary to The basic structure of the analysis is made in the following steps</p>
+<ol type="1">
+<li>Assess general robustness to find which parts of the structure where collapse is tolerable,</li>
+<li>Check is design should be made in the area, or time domain by checking whether localized fire or flashover is the driver of collapse, and</li>
+<li>Define under which circumstances the design is acceptable is tolerable.</li>
+</ol>
+</section>
+<section id="general-robustness" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="general-robustness"><span class="header-section-number">7.3.4</span> General robustness</h3>
+<p>Risk-based design compares the situation in the affected area due to fire in relation to the size of failure. This is made in several steps starting with understanding which parts of a building that require protection during the full duration of a fire and which do not. This step is referred to as assessing the general robustness.</p>
+<p>Assessing the general robustness is a rough sorting of structural elements that require protection during the entire duration of a fire. This design phase is primarily for to evaluate the risk of lives outside the compartment where the structural element is located and, in that way find where the fire damage area can be considered big (or small).</p>
+<p>As many structural elements does not lose their structural capacity until after flashover, it will be impossible to reside in the vicinity of the structural element at the time of structural failure. However, it is impossible to reside outside the compartment without beeing aware of the fire or without the possiblity to evacuate. The basic principle is to check for failure that stretches outside the area directly affected by the fire itself.</p>
+<p>This principle can be examplified by looking at a high rise building. For a fire on the first floor, occupants on all superseding floors can be affected by structural failure in the fire compartment. For a fire on the top floor, occupants are not prevented from exiting the building by the fire and as long as the stability of the building is unaffected by structural failure on the top floor, life safety is not a problem from a structural perspective.</p>
+<div id="fig-structural-failure" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-structural-failure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-structural-failure" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-fireFirstFloor" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-fireFirstFloor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fireFirstFloor.png" class="img-fluid figure-img" data-ref-parent="fig-structural-failure">
 </div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-fireFirstFloor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Structural failure on the first floor can lead to a progressive collapse affecting occupants on all superseding floors.
+</figcaption>
 </figure>
 </div>
-<p>Varje uttryck i tabellen kommer att förklaras närmare under respektive materialdel men ska i grunden läsas som att <span class="math inline">\(\mu_{fi}\)</span> beräknas utifrån de variabler som nämns i tabellens respektive funktion, i.e.&nbsp;som en funktion av <span class="math inline">\(k_{y,T}\)</span> för dragna och momentbelastade stålprofiler.</p>
-<p>För att beräkna <span class="math inline">\(\mu_{fi}\)</span> krävs att vi ställer upp ett antal förhållanden:</p>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-structural-failure" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-fireTopFloor" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-fireTopFloor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fireTopFloor.png" class="img-fluid figure-img" data-ref-parent="fig-structural-failure">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-fireTopFloor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) As long as the total stability of the building is independent of structural failure on the top floor, occupant safety is ensured in relation to structural failure.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-structural-failure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Comparison of the consequiences of structural failure on the first and top floors.
+</figcaption>
+</figure>
+</div>
+<p>This concept can be adapted to horizontal progression of the damage where structural failure in one compartment should not progress to other compartments. By adopting the principle of finding structural elements where unaware occupants can be affected, it is simultaneously possible to identify elements where structural failure is acceptable.</p>
+</section>
+<section id="design-fire" class="level3" data-number="7.3.5">
+<h3 data-number="7.3.5" class="anchored" data-anchor-id="design-fire"><span class="header-section-number">7.3.5</span> Design fire</h3>
+<section id="flash-over-check" class="level4" data-number="7.3.5.1">
+<h4 data-number="7.3.5.1" class="anchored" data-anchor-id="flash-over-check"><span class="header-section-number">7.3.5.1</span> Flash-over check</h4>
+<p>Structural elements where collapse, or structural failure might be acceptable, it is important to determine if design is in the area, or time domain. The easiest way of doing this is to allow for a localized fire to grow inside the compartment and evaluate whether failure stems from the local fire temperature or from the gas layer temperature.</p>
+<p>In this step, it is important to ignore any reflex to limit the fire size, as the check is performed to evaluate the the sequence of events. By allowing the fire indefinetely, the step will simultaneously be a sensitivity analysis.</p>
+<p>For compartments with large ceiling-heights, it is common to perform this type of analysis for incombustable roof structures as they are far from any fuel basethere is a need for large fires (high HRR). This should not be combined with high intensity fires (high RHR) as fires in pre-flashover compartments usually are either intense or big. A big fire in this situation is somewhere in the size of &gt;20 MW which indicates the inclusion of multiple localized fires with spacing rather the one large fire. However, this have to be evaluated individually for each project.</p>
+<p>For large ceiling-heights, it is common that the normal intensity localized fire is not the driver for collapse. In these situations, it is rather flash-over that drives collapse which indicates two things:</p>
 <ol type="1">
-<li><p>Förhållandet mellan dimensionerande last i brottlastfallet, <span class="math inline">\(E_{Rd}\)</span>, och brandlastfallet, <span class="math inline">\(E_{d,fi}\)</span>, skrivs som</p>
-<p><span class="math display">\[
-\eta_{fi}=\frac{E_{d,fi}}{E_{Rd}}
-\]</span></p>
-<p>Det här värdet kan antas i de fall det inte går att utreda vad som gäller, oftast vid befintliga byggnader. <span class="math inline">\(\eta_{fi}\)</span> sätts i dessa fall till 0.65 för stål och betong, och 0.6 för trä. Att trä är något lägre beror på materialets egentyngd.</p></li>
-<li><p>Lasten i brandlastfallet, <span class="math inline">\(E_{d,fi}\)</span>, kan också uttryckas i förhållande till dimensionerande last i brottlastfallet som</p>
-<p><span class="math display">\[
-E_{d,fi}=\eta_{fi} E_{Rd} = \mu_0 \eta_{fi} R_{d}
-\]</span></p>
-<p>eller, genom att anta att utnyttjandegraden vid ULS, <span class="math inline">\(\mu_0\)</span>, motsvarar förhållandet mellan lasten och hållfastheten vid ULS, dvs. <span class="math inline">\(\mu_0=E_{Rd}/R_{d}\)</span></p>
-<p><span class="math display">\[
-E_{d,fi}=\mu_0 \eta_{fi} R_{d}
-\]</span></p>
-<p>I de fall <span class="math inline">\(\mu_0\)</span> inte är känt bör det antas till 1.</p></li>
-<li><p>Utnyttjandegraden för brandfallet, <span class="math inline">\(\mu_{fi}\)</span>, som vi vill få fram är det samma som reduktionen av hållfasthet vid brand i förhållande till hållfastheten vid ULS</p>
-<p><span class="math display">\[
-R_{d,fi}=\mu_{fi} R_{d}
-\]</span></p></li>
-<li><p>För att konstruktionen ska vara säker vid brand krävs att lasten vid brand är lägre än den kvarvarande hållfastheten</p>
-<p><span class="math display">\[
-E_{d,fi} \leq R_{d,fi}
-\]</span></p></li>
+<li>No one can be alive in the compartment at the time of structural failure, and</li>
+<li>The structural failure will include the entire compartement.</li>
 </ol>
-<p>Utifrån dessa kan vi sedan ersätta <span class="math inline">\(E_{d,fi}\)</span> och <span class="math inline">\(R_{d,fi}\)</span> i punkt 4 med uttrycken i punkt 2 och 3 och få det nya uttrycket</p>
-<p><span class="math display">\[
-\mu_0 \eta_{fi} R_{d} \leq \mu_{fi} R_{d}
-\]</span></p>
-<p>I och med att <span class="math inline">\(R_d\)</span> finns på båda sidor tar värdena ut varandra och kvar blir</p>
-<p><span class="math display">\[
-\mu_0 \eta_{fi} \leq \mu_{fi}
-\]</span></p>
-<p>Elementets hållfasthet är alltså ok så länge som ovanstående uttryck är tillfredsställt. Det vi behöver veta för att ta fram utnyttjandegraden i brandfallet är alltså utnyttjandegraden i ULS, <span class="math inline">\(\mu_0\)</span>, och förhållandet mellan lastfallen <span class="math inline">\(\eta_{fi}\)</span>. Hållfasthetsreduktionen, eller maximala utnyttjandegraden vid brand, <span class="math inline">\(\mu_{fi}\)</span>, får alltså inte sjunka under det värdet.</p>
-<p>För olika material och dimensioneringssituationer ser <span class="math inline">\(\mu_{fi}\)</span> olika ut vilket visades i tabell <a href="#tbl-utilization" class="quarto-xref"><span>7.1</span></a>.</p>
+<p>If this occurs, the design problem is simplified down to design in the time domain as described in previous chapters. By ensuring that the sequence of (first) flash-over to (then) structural failure, it is possible to state that there is no increased risk for injury or death to humans due to structural failure.</p>
+<p>For design situations where the localized fire is the driver of structural failure, design should be performed in the area domain. This increases the complexity and sensitivity of the analysis by several factors as fire induced progressive collapse is extremely difficult to evaluate. This concept will therefore not be elaborated on further here.</p>
+</section>
+<section id="sensitivity-check" class="level4" data-number="7.3.5.2">
+<h4 data-number="7.3.5.2" class="anchored" data-anchor-id="sensitivity-check"><span class="header-section-number">7.3.5.2</span> Sensitivity check</h4>
+<p>As a complement to checking if flash-over or the localized fire induces structural failure, it is reasonable to make an additional check. This check is performed with localized fires of higher intensity (RHR) but with limitations in size (HRR).</p>
+</section>
+<section id="summary" class="level4" data-number="7.3.5.3">
+<h4 data-number="7.3.5.3" class="anchored" data-anchor-id="summary"><span class="header-section-number">7.3.5.3</span> Summary</h4>
+<p>The primary design check is performed using reasonable RHR but with large HRR. The secondary design check is performed using large RHR but with reasonable HRR.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>RHR</th>
+<th>HRR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Flash-over check</td>
+<td>Reasonable, recommended values can be found in EN 1991-1-2 Annex E</td>
+<td>High, ensure possibility of flash-over</td>
+</tr>
+<tr class="even">
+<td>Sensitivity analysis</td>
+<td>High, depending on occupancy</td>
+<td>Reasonable, depending on occupancy</td>
+</tr>
+</tbody>
+</table>
+<p>Design should be performed to ensure that flash-over is the driver of collapse and that structural failure is avoided in the sensitivity analysis.</p>
 
-<div class="no-row-height column-margin column-container"><div class="only-html">
-    <a href="https://numbas.mathcentre.ac.uk/question/147737/utilization/embed/?token=7ecca4a1-1f2b-4544-a83a-149c67943d6f" target="_blank" rel="noopener"> Övning: Utnyttjandegrad i brandfallet</a>
-</div></div></section>
-<section id="jämförelse" class="level3" data-number="7.1.2">
-<h3 data-number="7.1.2" class="anchored" data-anchor-id="jämförelse"><span class="header-section-number">7.1.2</span> Jämförelse</h3>
 
-
+</section>
 </section>
 </section>
 
@@ -455,7 +640,8 @@ E_{d,fi} \leq R_{d,fi}
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -464,8 +650,69 @@ E_{d,fi} \leq R_{d,fi}
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -479,6 +726,7 @@ E_{d,fi} \leq R_{d,fi}
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -641,44 +889,54 @@ E_{d,fi} \leq R_{d,fi}
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -777,10 +1035,13 @@ E_{d,fi} \leq R_{d,fi}
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/05_design.html" class="pagination-link" aria-label="Designstrategier">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Designstrategier</span></span>
+      <a href="../chapters/04_concrete.html" class="pagination-link" aria-label="Betong">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Betong</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
